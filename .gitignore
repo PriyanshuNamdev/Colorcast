@@ -1,0 +1,5 @@
+.build/
+build/
+.swiftpm/
+trace.csv
+.DS_Store
