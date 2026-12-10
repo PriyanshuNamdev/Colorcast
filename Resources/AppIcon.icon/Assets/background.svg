@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C2136"/><stop offset="1" stop-color="#0C0F1A"/></linearGradient>
+<radialGradient id="glow" cx="412" cy="470" r="420" gradientUnits="userSpaceOnUse" gradientTransform="translate(412 470) scale(1.15 0.9) translate(-412 -470)">
+<stop offset="0" stop-color="#FF6B7D"/><stop offset="0.32" stop-color="#FF6470" stop-opacity="0.8"/><stop offset="0.62" stop-color="#F0566E" stop-opacity="0.28"/><stop offset="1" stop-color="#F0566E" stop-opacity="0"/></radialGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF8A8F" stop-opacity="0"/><stop offset="0.2" stop-color="#FF9AA0"/><stop offset="0.8" stop-color="#FF9AA0"/><stop offset="1" stop-color="#FF8A8F" stop-opacity="0"/></linearGradient>
+</defs><g transform="scale(1.242718)">
+<rect width="824" height="824" fill="url(#wall)"/>
+<rect width="824" height="824" fill="url(#glow)"/>
+<rect x="0" y="612" width="824" height="212" fill="#0A0C15"/>
+<rect x="40" y="606" width="744" height="8" rx="4" fill="url(#edge)"/>
+</g></svg>

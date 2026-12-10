@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB86B"/><stop offset="0.55" stop-color="#FF6B7D"/><stop offset="1" stop-color="#E2507A"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6A2C7E"/><stop offset="1" stop-color="#2B1541"/></linearGradient>
+<clipPath id="panel"><rect x="184" y="214" width="456" height="268" rx="12"/></clipPath>
+</defs><g transform="scale(1.242718)">
+<g clip-path="url(#panel)">
+<rect x="184" y="214" width="456" height="268" fill="url(#sky)"/>
+<circle cx="412" cy="404" r="64" fill="#FFE1A8"/>
+<rect x="184" y="404" width="456" height="78" fill="url(#sea)"/>
+<rect x="352" y="418" width="120" height="6" rx="3" fill="#FFB86B" opacity="0.55"/>
+<rect x="378" y="436" width="68" height="5" rx="2.5" fill="#FFB86B" opacity="0.35"/>
+</g>
+</g></svg>

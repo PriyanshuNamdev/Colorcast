@@ -1,6 +1,6 @@
 # Colorcast
 
-A macOS menu bar app that casts your screen's colour onto the lights around your desk. It finds the dominant colour on screen and sends it to a cheap Bluetooth LED strip, and optionally to your keyboard's backlight. It works with no hub, no extra hardware and no vendor app.
+A macOS menu bar app that casts your screen's colour onto the lights around your desk. It finds the dominant colour on screen and sends it to a Bluetooth LED strip, and optionally to your keyboard's backlight. It works with no hub, no extra hardware and no vendor app.
 
 ## Use cases
 
@@ -14,7 +14,7 @@ A macOS menu bar app that casts your screen's colour onto the lights around your
 ## What you need
 
 - A Mac running **macOS 15** or later.
-- **Xcode 26**, or another Swift 6.2 toolchain, to build it.
+- **Xcode 26** or later, to build it. It supplies the Swift 6.2 compiler and `actool`, which compiles the app icon.
 - An **Apple Development certificate** (free with an Apple ID in Xcode → Settings → Accounts). This is optional but recommended; see [Install and run](#install-and-run).
 - A Bluetooth LED strip controller that speaks one of these protocols:
 
@@ -36,7 +36,7 @@ cd Colorcast
 open build/Colorcast.app
 ```
 
-`build.sh` builds a release binary, wraps it in `build/Colorcast.app` and signs it with the first Apple Development certificate in your keychain. To pick a certificate yourself, set `SIGN_IDENTITY="Apple Development: …"`. Without a certificate it falls back to ad-hoc signing. The app still works, but macOS forgets its permissions after every rebuild.
+`build.sh` builds a release binary, wraps it in `build/Colorcast.app`, compiles the app icon and signs it with the first Apple Development certificate in your keychain. To pick a certificate yourself, set `SIGN_IDENTITY="Apple Development: …"`. Without a certificate it falls back to ad-hoc signing. The app still works, but macOS forgets its permissions after every rebuild.
 
 On first launch macOS asks for three permissions:
 
@@ -69,7 +69,7 @@ Colorcast connects to a likely strip nearby on its own and remembers it. After t
 
 - **One colour for the whole strip.** These controllers take a single colour, so there's no left-to-right ambient effect. Per-LED zones would need an addressable controller (for example an ESP32 running WLED), which Colorcast doesn't support yet.
 - **About 11 colours a second.** The strip's Bluetooth link caps how fast it can change. A scene change takes about 0.4 s to land, and the strip deliberately doesn't follow fast flicker.
-- **Approximate colours.** Cheap LEDs can't match a screen exactly. Whites are warmed, because full white looks cold blue on these strips, and dark colours glow softer than bright ones.
+- **Approximate colours.** An LED strip can't match a screen exactly. Whites are warmed, because RGB LEDs render full white as a cold blue, and dark colours glow softer than bright ones.
 - **One strip, one keyboard and one display at a time.**
 - **The strip allows one connection.** If its phone app is connected, your Mac can't connect. Close the phone app first.
 - **Protected video may read as black.** macOS can block screen capture of DRM-protected video, for example in the Apple TV app or some streaming sites in Safari. The strip then dims as if the screen were black.
@@ -136,3 +136,4 @@ If your controller isn't recognised, connect to it from Nearby and read the `str
 | `StripProtocol.swift` | Each strip controller's commands |
 | `KeyboardLight.swift` | The keyboard's lighting channel |
 | `RGB.swift` | Colour types, Oklab and loggers |
+| `Resources/AppIcon.icon` | The app icon, an Icon Composer file. Its three layers are the lit wall and desk, the monitor (with Liquid Glass) and the sunset on screen. Open it in Icon Composer to edit it. |

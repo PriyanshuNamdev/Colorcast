@@ -14,7 +14,7 @@ nonisolated struct FrameColor: Sendable {
     private static let fullShare = 0.10
     /// The current hue keeps winning until another one beats it by more than this.
     private static let stickiness = 0.8
-    /// Cheap LEDs render full white as cold blue; this warms it up.
+    /// RGB LEDs render full white as a cold blue; this warms it up.
     private static let white = RGB(r: 1, g: 0.9, b: 0.78)
 
     private var lastBucket: Int?

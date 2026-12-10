@@ -118,15 +118,21 @@ final class GlowModel {
     }
 
     private func run() async {
-        needsScreenAccess = !CGPreflightScreenCaptureAccess()
-        guard !needsScreenAccess else {
+        if !CGPreflightScreenCaptureAccess() {
+            needsScreenAccess = true
             Logger.capture.notice("Screen Recording isn't allowed yet")
             _ = CGRequestScreenCaptureAccess()
-            return
+            // Picks the permission up once it's given in System Settings. If macOS only applies
+            // it after a relaunch, capture fails below and the menu keeps offering Reopen App.
+            while !CGPreflightScreenCaptureAccess() {
+                try? await Task.sleep(for: .seconds(1))
+                if Task.isCancelled { return }
+            }
         }
 
         do {
             try await sampler.start(displayID: displayID)
+            needsScreenAccess = false
             Logger.capture.notice("Screen capture started")
         } catch {
             Logger.capture.error("Couldn't start screen capture: \(error.localizedDescription, privacy: .public)")

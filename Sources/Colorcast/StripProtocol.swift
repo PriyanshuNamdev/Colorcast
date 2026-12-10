@@ -1,7 +1,7 @@
 import CoreBluetooth
 import Foundation
 
-/// The byte commands a cheap Bluetooth LED controller understands, picked from the
+/// The byte commands a Bluetooth LED controller understands, picked from the
 /// characteristic it exposes for writing.
 nonisolated enum StripProtocol: Sendable {
     /// ELK-BLEDOM family: duoCo Strip, Lotus Lamp X, "LED LAMP" apps.
